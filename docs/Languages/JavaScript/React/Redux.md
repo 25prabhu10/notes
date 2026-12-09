@@ -59,6 +59,7 @@ _Example:_
 
 ```javascript
 import { createStore } from "redux";
+
 import reducerFn from "../reducers/todosReducer";
 
 export const store = createStore(reducerFn);

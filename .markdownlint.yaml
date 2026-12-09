@@ -7,7 +7,7 @@ MD025:
 
 # MD033 - Inline HTML
 MD033:
-  allowed_elements: ["img"]
+  allowed_elements: ["img", "sub"]
 
 # MD046 - Code block style
 MD046:

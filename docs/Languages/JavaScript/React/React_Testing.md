@@ -11,6 +11,7 @@ description: React Testing
 // src/App.js
 import React from "react";
 import useSWR from "swr";
+
 import { convert } from "./utils/currency";
 
 export default function App() {
@@ -27,9 +28,10 @@ export default function App() {
   );
 }
 
+import { render } from "@testing-library/react";
 // src/App.test.js
 import React from "react";
-import { render } from "@testing-library/react";
+
 import App from "./App";
 
 // mock the currency module (which contains the convert function)

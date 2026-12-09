@@ -236,6 +236,7 @@ import { atom } from "jotai";
 export const countAtom = atom(0);
 
 import { useAtom } from "jotai";
+
 import { countAtom } from "./atom";
 
 function Counter() {

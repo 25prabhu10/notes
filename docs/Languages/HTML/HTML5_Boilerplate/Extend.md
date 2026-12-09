@@ -203,7 +203,7 @@ $(function () {
 
   $window.scroll(function () {
     scrollPercent = Math.round(
-      (100 * ($window.height() + $window.scrollTop())) / $document.height(),
+      (100 * ($window.height() + $window.scrollTop())) / $document.height()
     );
     if (scrollPercent > 90 && !isDuplicateScrollEvent) {
       //page scrolled to 90%
@@ -218,7 +218,7 @@ $(function () {
           $document.height() +
           "px; Time: " +
           Math.round((new Date() - scrollTimeStart) / 1000, 1) +
-          "s",
+          "s"
       );
     }
   });

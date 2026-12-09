@@ -236,8 +236,8 @@ Steps to create a base React project without using any boilerplate tools:
     // ./src/main.jsx
     import { StrictMode } from "react";
     import { createRoot } from "react-dom/client";
-    import "./styles.css";
 
+    import "./styles.css";
     import App from "./app";
 
     const rootElement = document.getElementById("root");
@@ -835,8 +835,8 @@ npm install --save prop-types
 _Example:_
 
 ```jsx
-import React from "react";
 import PropTypes from "prop-types";
+import React from "react";
 
 const Greeter = (props) => {
   return <h1>{props.salutation}</h1>;
@@ -2910,8 +2910,9 @@ This hook is used to create common data that can be accessed throughout the comp
 - The context can be consumed by using the **`useContext`** hook:
 
 ```jsx
-import { CurrencyContext } from "./currency-context";
 import { useContext } from "react";
+
+import { CurrencyContext } from "./currency-context";
 
 const Book = ({ item }) => {
   // const value = useContext(MyContext);
@@ -2959,6 +2960,7 @@ export { CountProvider, useCount };
 ```jsx
 // src/count/page.jsx
 import * as React from "react";
+
 import { CountProvider, useCount } from "./count-context";
 
 const Counter = () => {

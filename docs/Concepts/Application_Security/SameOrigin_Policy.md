@@ -160,7 +160,6 @@ Methods to work around SOP restrictions in ajax
     ```html
     <!-- URL -->
     <script src="http://internal.api.dev/api/transactions/jsonp?callback=accntResult">
-
       <!-- Callback function -->
       <script>
           function accountResult(data) {

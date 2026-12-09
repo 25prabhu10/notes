@@ -3374,10 +3374,8 @@ There are 2 ways Based on if they are named exports or default exports:
 
   ```javascript
   import { name, age } from "./person.js";
-
   // or imports the module as an object
   import * as person from "./person.js";
-
   // rename named imports:
   import { name as personName, age } from "./person.js";
   ```

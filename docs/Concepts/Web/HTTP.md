@@ -748,10 +748,10 @@ The server can let the clients know that responses are cacheable in few ways:
 
       ```html
       <!-- using query string is better -->
-      <script src=https://example.com/react.js?v=18.2></script>
+      <script src="https://example.com/react.js?v=18.2"></script>
 
       <!-- or using hash in the filename -->
-      <script src=https://example.com/react.18.2.js></script>
+      <script src="https://example.com/react.18.2.js"></script>
       ```
 
       ```http

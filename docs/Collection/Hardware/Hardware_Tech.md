@@ -12,6 +12,9 @@ description: A list of hardware technologies used in computers, mobile devices, 
 - **USB (Universal Serial Bus)**: A standard for connecting peripherals to computers and other devices. It supports data transfer and power supply.
 - **HDMI (High-Definition Multimedia Interface)**: A standard for transmitting high-definition video and audio from a source device to a display or audio system.
 
+  - HDMI 2.2 Ultra96 Cable
+  - HDMI Audio Return Channel (ARC) allows audio to be sent back from a display to an audio system, eliminating the need for a separate audio cable.
+
   Versions:
 
   | Version | Resolutions          | Max Color Depth | Max Bandwidth    |
@@ -22,8 +25,6 @@ description: A list of hardware technologies used in computers, mobile devices, 
   |         | (4K) 3840x2160@120Hz |                 |                  |
   | 2.2     | (8K) 7680x4320@240Hz | 48-bit          | 48 Gbps          |
   |         | (4K) 3840x2160@480Hz |                 |                  |
-  - HDMI 2.2 Ultra96 Cable
-  - HDMI Audio Return Channel (ARC) allows audio to be sent back from a display to an audio system, eliminating the need for a separate audio cable.
 
 - **DisplayPort**: A digital display interface used to connect a video source to a display device. It supports high resolutions and refresh rates.
   - usb type-c with displayport alternate mode allows for video output over a USB-C connection, enabling the use of displayport features without needing a separate displayport connector

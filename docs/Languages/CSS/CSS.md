@@ -1126,7 +1126,7 @@ Please test these as they are _not a foolproof solution for all accessibility is
   /* Fluid value from 568px to 768px viewport width */
   @media screen and (min-width: 568px) {
     .fluid {
-      font-size: calc(16px + 16 * ((100vw - 568px) / (768 - 568));
+      font-size: calc(16px + 16 * ((100vw - 568px) / (768 - 568));;;;
       /* font-size: calc([value-min] + ([value-max] - [value-min]) * ((100vw - [breakpoint-min]) / ([breakpoint-max] - [breakpoint-min]))); */
     }
   }
