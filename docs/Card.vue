@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import { withBase } from "vitepress";
+
 interface Props {
   borderColor?: string;
   href?: string;
@@ -9,7 +11,7 @@ interface Props {
 
 const {
   title = "",
-  imgPath = "./logo.png",
+  imgPath = "/logo.png",
   href = "/",
   shadowColor = "var(--vp-c-text-1)",
   borderColor = "var(--vp-c-text-1)",
@@ -18,8 +20,15 @@ const {
 
 <template>
   <article>
-    <a :href="href" class="card">
-      <img :alt="title" :src="imgPath" class="logo" loading="lazy" width="100" height="100" />
+    <a :href="withBase(href)" class="card">
+      <img
+        :alt="title"
+        :src="withBase(imgPath)"
+        class="logo"
+        loading="lazy"
+        width="100"
+        height="100"
+      />
       <span class="title">{{ title }}</span>
     </a>
   </article>

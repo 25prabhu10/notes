@@ -113,7 +113,7 @@ description: An AI-powered code assistant that helps developers write, debug, an
    import { z } from "zod/mini";
 
    const registrationSchema = z.object({
-     username: z.string().check(z.minLenght(3), z.maxLength(20)),
+     username: z.string().check(z.minLength(3), z.maxLength(20)),
      email: z.email(),
      password: z.string().check(z.minLength(8)),
    });

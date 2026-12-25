@@ -1,11 +1,17 @@
-import { defineConfig } from "vitepress";
+import fs from "node:fs";
+import path from "node:path";
+import { defineConfig, type HeadConfig, loadEnv } from "vitepress";
 
-/**
- * @see https://vitepress.dev/reference/site-config
- */
-export default defineConfig({
-  description: "Anthology of Snippets",
-  head: [
+function favicon(base: string, size: number): HeadConfig {
+  const sizes = `${size}x${size}`;
+  return [
+    "link",
+    { href: `${base}icons/favicon-${sizes}.png`, rel: "icon", sizes, type: "image/png" },
+  ];
+}
+
+function getHead(base: string): HeadConfig[] {
+  return [
     [
       "meta",
       {
@@ -13,29 +19,13 @@ export default defineConfig({
         name: "viewport",
       },
     ],
-    ["link", { href: "/logo.png", rel: "icon" }],
+    ["link", { href: `${base}logo.png`, rel: "icon" }],
+    favicon(base, 32),
+    favicon(base, 16),
     [
       "link",
       {
-        href: "/icons/favicon-32x32.png",
-        rel: "icon",
-        sizes: "32x32",
-        type: "image/png",
-      },
-    ],
-    [
-      "link",
-      {
-        href: "/icons/favicon-16x16.png",
-        rel: "icon",
-        sizes: "16x16",
-        type: "image/png",
-      },
-    ],
-    [
-      "link",
-      {
-        href: "/icons/apple-touch-icon.png",
+        href: `${base}icons/apple-touch-icon.png`,
         rel: "apple-touch-icon",
         sizes: "180x180",
       },
@@ -43,7 +33,7 @@ export default defineConfig({
     [
       "link",
       {
-        href: "/icons/apple-touch-icon-180x180-precomposed.png",
+        href: `${base}icons/apple-touch-icon-180x180-precomposed.png`,
         rel: "apple-touch-icon-precomposed",
         sizes: "180x180",
       },
@@ -52,18 +42,25 @@ export default defineConfig({
       "link",
       {
         color: "#00a300",
-        href: "/icons/safari-pinned-tab.svg",
+        href: `${base}icons/safari-pinned-tab.svg`,
         rel: "mask-icon",
       },
     ],
-    ["link", { href: "/manifest.json", rel: "manifest" }],
+    ["link", { href: `${base}manifest.json`, rel: "manifest" }],
     ["meta", { content: "yes", name: "mobile-web-app-capable" }],
     ["meta", { content: "black", name: "apple-mobile-web-app-status-bar-style" }],
     ["meta", { content: "Notes", name: "application-name" }],
     ["meta", { content: "#2bae66", name: "msapplication-TileColor" }],
     ["meta", { content: "#3eaf7c", name: "theme-color" }],
-    ["meta", { content: "/browserconfig.xml", name: "msapplication-config" }],
-  ],
+    ["meta", { content: `${base}browserconfig.xml`, name: "msapplication-config" }],
+  ];
+}
+
+/**
+ * @see https://vitepress.dev/reference/site-config
+ */
+const sharedConfig = defineConfig({
+  description: "Anthology of Snippets",
   lang: "en-IN",
   lastUpdated: true,
   markdown: {
@@ -103,13 +100,50 @@ export default defineConfig({
     search: {
       provider: "local",
     },
-    siteTitle: "Notes",
     socialLinks: [{ icon: "github", link: "https://github.com/25prabhu10/notes" }],
   },
   title: "Notes",
-  vite: {
-    build: {
-      emptyOutDir: true,
-    },
-  },
 });
+
+function createConfig(base = "/", hostname = ""): typeof sharedConfig {
+  const config = defineConfig({ base, extends: sharedConfig, head: getHead(base) });
+  if (hostname) {
+    config.sitemap = { hostname };
+    config.buildEnd = ({ outDir }: Readonly<{ outDir: string }>): void => {
+      // oxlint-disable-next-line node/no-sync
+      fs.writeFileSync(
+        path.join(outDir, "robots.txt"),
+        `User-agent: *\nDisallow:\nSitemap: ${hostname}sitemap.xml\n`
+      );
+    };
+  }
+  return config;
+}
+
+// VitePress passes CLI options as the command during development.
+export default function siteConfig({
+  command,
+  mode,
+}: Readonly<{ command: unknown; mode: string }>): typeof sharedConfig {
+  if (mode === "development") {
+    return createConfig();
+  }
+
+  // Check the raw authority and path before URL.parse can repair them.
+  const { SITE_URL = "" } = loadEnv(mode, process.cwd(), "SITE_"),
+    build = command === "build",
+    match = /^https?:\/\/[^\s/\\?#@%]+(?<path>.*)$/iu.exec(SITE_URL.trim()),
+    url = match?.groups && /^(?:\/[\w-]+)*\/*$/u.test(match.groups.path) && URL.parse(match[0]);
+
+  if (url instanceof URL) {
+    url.pathname = `${url.pathname.replace(/\/+$/u, "")}/`;
+    return createConfig(url.pathname, build ? url.href : "");
+  }
+
+  if (build) {
+    throw new Error(
+      "Invalid SITE_URL. Use an HTTP(S) URL with path segments containing only ASCII letters, digits, hyphens or underscores, e.g. https://example.org/team/notes/."
+    );
+  }
+  return createConfig();
+}
